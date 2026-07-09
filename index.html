@@ -4,868 +4,850 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مؤقت المذاكرة</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff9142'/%3E%3Cstop offset='100%25' stop-color='%2335d0a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='%230d1013'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-dasharray='113 151'/%3E%3Cline x1='32' y1='32' x2='32' y2='18' stroke='%23eef1f5' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='42' y2='32' stroke='%23eef1f5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg: #0d1013;
-    --panel: #14181d;
-    --panel-2: #1b2027;
-    --line: #262c34;
-    --text: #eef1f5;
-    --muted: #7d879a;
-    --amber: #ff9142;
-    --amber-dim: #593a24;
-    --mint: #35d0a0;
-    --mint-dim: #133b31;
-    --danger: #ff5d5d;
-    --danger-dim: #4a1f1f;
-    --ring-track: #1c2129;
+:root{
+--bg: #0d1013;
+--panel: #14181d;
+--panel-2: #1b2027;
+--line: #262c34;
+--text: #eef1f5;
+--muted: #7d879a;
+--amber: #ff9142;
+--amber-dim: #593a24;
+--mint: #35d0a0;
+--mint-dim: #133b31;
+--danger: #ff5d5d;
+--danger-dim: #4a1f1f;
+--ring-track: #1c2129;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{ scroll-behavior:smooth; }
-  body{
-    background:
-      radial-gradient(ellipse 900px 500px at 50% -10%, #1a2129 0%, transparent 60%),
-      var(--bg);
-    color:var(--text);
-    font-family:'Tajawal', sans-serif;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:28px 16px 100px;
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ scroll-behavior:smooth; }
+body{
+background:
+radial-gradient(ellipse 900px 500px at 50% -10%, #1a2129 0%, transparent 60%),
+var(--bg);
+color:var(--text);
+font-family:'Tajawal', sans-serif;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:28px 16px 100px;
   }
-
-  /* ================= Header ================= */
-  .topbar{
-    width:100%;
-    max-width:980px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:14px;
-    margin-bottom:28px;
+/* ================= Header ================= */
+.topbar{
+width:100%;
+max-width:980px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:14px;
+margin-bottom:28px;
   }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-weight:900;
-    font-size:1.15rem;
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+font-size:1.15rem;
   }
-  .brand .dot{
-    width:10px;height:10px;border-radius:50%;
-    background:var(--amber);
-    box-shadow:0 0 12px var(--amber);
+.brand .dot{
+width:10px;height:10px;border-radius:50%;
+background:var(--amber);
+box-shadow:0 0 12px var(--amber);
   }
-  .brand span.accent{ color:var(--amber); }
-
-  .tabs{
-    display:flex;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:5px;
-    gap:4px;
+.brand span.accent{ color:var(--amber); }
+.tabs{
+display:flex;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:5px;
+gap:4px;
   }
-  .tab-btn{
-    border:none;
-    background:transparent;
-    color:var(--muted);
-    font-family:inherit;
-    font-size:0.9rem;
-    font-weight:700;
-    padding:9px 18px;
-    border-radius:10px;
-    cursor:pointer;
-    transition:.18s ease;
-    display:flex;
-    align-items:center;
-    gap:6px;
+.tab-btn{
+border:none;
+background:transparent;
+color:var(--muted);
+font-family:inherit;
+font-size:0.9rem;
+font-weight:700;
+padding:9px 18px;
+border-radius:10px;
+cursor:pointer;
+transition:.18s ease;
+display:flex;
+align-items:center;
+gap:6px;
   }
-  .tab-btn:hover{ color:var(--text); }
-  .tab-btn.active{
-    background:var(--panel-2);
-    color:var(--text);
-    box-shadow: inset 0 0 0 1px var(--line);
+.tab-btn:hover{ color:var(--text); }
+.tab-btn.active{
+background:var(--panel-2);
+color:var(--text);
+box-shadow: inset 0 0 0 1px var(--line);
   }
-
-  .focus-btn{
-    border:1px solid var(--line);
-    background:var(--panel);
-    color:var(--muted);
-    font-family:inherit;
-    font-weight:700;
-    font-size:0.85rem;
-    padding:10px 16px;
-    border-radius:12px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    transition:.15s;
+.focus-btn{
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--muted);
+font-family:inherit;
+font-weight:700;
+font-size:0.85rem;
+padding:10px 16px;
+border-radius:12px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:6px;
+transition:.15s;
   }
-  .focus-btn:hover{ color:var(--text); border-color:#3a4250; }
-
-  /* ================= Stats strip ================= */
-  .stats-strip{
-    width:100%;
-    max-width:980px;
-    display:flex;
-    gap:12px;
-    margin-bottom:16px;
-    flex-wrap:wrap;
+.focus-btn:hover{ color:var(--text); border-color:#3a4250; }
+/* ================= Stats strip ================= */
+.stats-strip{
+width:100%;
+max-width:980px;
+display:flex;
+gap:12px;
+margin-bottom:16px;
+flex-wrap:wrap;
   }
-  .stat-card{
-    flex:1;
-    min-width:130px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:14px 18px;
+.stat-card{
+flex:1;
+min-width:130px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:14px 18px;
   }
-  .stat-card .num{
-    font-family:'JetBrains Mono', monospace;
-    font-size:1.4rem;
-    font-weight:700;
+.stat-card .num{
+font-family:'JetBrains Mono', monospace;
+font-size:1.4rem;
+font-weight:700;
   }
-  .stat-card .lbl{
-    font-size:0.72rem;
-    color:var(--muted);
-    margin-top:2px;
+.stat-card .lbl{
+font-size:0.72rem;
+color:var(--muted);
+margin-top:2px;
   }
-  .stat-card.amber .num{ color:var(--amber); }
-  .stat-card.mint .num{ color:var(--mint); }
-
-  /* ================= Weekly goal panel ================= */
-  .goal-panel{
-    width:100%;
-    max-width:980px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:18px 20px;
-    margin-bottom:40px;
+.stat-card.amber .num{ color:var(--amber); }
+.stat-card.mint .num{ color:var(--mint); }
+/* ================= Weekly goal panel ================= */
+.goal-panel{
+width:100%;
+max-width:980px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px 20px;
+margin-bottom:40px;
   }
-  .goal-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:12px;
+.goal-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:12px;
   }
-  .goal-title{
-    font-weight:800;
-    font-size:0.95rem;
-    display:flex;
-    align-items:center;
-    gap:8px;
+.goal-title{
+font-weight:800;
+font-size:0.95rem;
+display:flex;
+align-items:center;
+gap:8px;
   }
-  .goal-edit{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:0.8rem;
-    color:var(--muted);
+.goal-edit{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:0.8rem;
+color:var(--muted);
   }
-  .goal-edit input{
-    width:64px;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:6px 10px;
-    border-radius:8px;
-    font-family:inherit;
-    font-size:0.85rem;
-    text-align:center;
+.goal-edit input{
+width:64px;
+background:var(--panel-2);
+border:1px solid var(--line);
+color:var(--text);
+padding:6px 10px;
+border-radius:8px;
+font-family:inherit;
+font-size:0.85rem;
+text-align:center;
   }
-  .goal-edit input:focus{ outline:none; border-color:var(--amber); }
-  .goal-edit button{
-    background:var(--amber-dim);
-    color:var(--amber);
-    border:1px solid var(--amber);
-    padding:6px 14px;
-    border-radius:8px;
-    font-family:inherit;
-    font-weight:700;
-    font-size:0.78rem;
-    cursor:pointer;
+.goal-edit input:focus{ outline:none; border-color:var(--amber); }
+.goal-edit button{
+background:var(--amber-dim);
+color:var(--amber);
+border:1px solid var(--amber);
+padding:6px 14px;
+border-radius:8px;
+font-family:inherit;
+font-weight:700;
+font-size:0.78rem;
+cursor:pointer;
   }
-  .goal-track{
-    width:100%;
-    height:10px;
-    border-radius:8px;
-    background:var(--panel-2);
-    overflow:hidden;
-    border:1px solid var(--line);
-    margin-bottom:10px;
+.goal-track{
+width:100%;
+height:10px;
+border-radius:8px;
+background:var(--panel-2);
+overflow:hidden;
+border:1px solid var(--line);
+margin-bottom:10px;
   }
-  .goal-fill{
-    height:100%;
-    width:0%;
-    background:linear-gradient(90deg, var(--amber), var(--mint));
-    transition:width .4s ease;
+.goal-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg, var(--amber), var(--mint));
+transition:width .4s ease;
   }
-  .goal-fill.behind{ background:linear-gradient(90deg, var(--danger), #ff9142); }
-  .goal-fill.done{ background:linear-gradient(90deg, var(--mint), var(--mint)); }
-  .goal-msg{
-    font-size:0.8rem;
-    color:var(--muted);
+.goal-fill.behind{ background:linear-gradient(90deg, var(--danger), #ff9142); }
+.goal-fill.done{ background:linear-gradient(90deg, var(--mint), var(--mint)); }
+.goal-msg{
+font-size:0.8rem;
+color:var(--muted);
   }
-  .goal-msg.warn{ color:var(--danger); font-weight:700; }
-  .goal-msg.ok{ color:var(--mint); font-weight:700; }
-
-  /* ================= Main Stage ================= */
-  .stage{
-    width:100%;
-    max-width:980px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+.goal-msg.warn{ color:var(--danger); font-weight:700; }
+.goal-msg.ok{ color:var(--mint); font-weight:700; }
+/* ================= Main Stage ================= */
+.stage{
+width:100%;
+max-width:980px;
+display:flex;
+flex-direction:column;
+align-items:center;
   }
-
-  .clock-wrap{
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:30px;
-    width:440px;
-    height:440px;
-    max-width:88vw;
-    max-height:88vw;
+.clock-wrap{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:30px;
+width:440px;
+height:440px;
+max-width:88vw;
+max-height:88vw;
   }
-  .ring-svg{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    transform:rotate(-90deg);
+.ring-svg{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+transform:rotate(-90deg);
   }
-  .ring-track{ fill:none; stroke:var(--ring-track); stroke-width:6; }
-  .ring-fill{
-    fill:none;
-    stroke:url(#ringGradient);
-    stroke-width:6;
-    stroke-linecap:round;
-    transition: stroke-dashoffset .3s linear;
+.ring-track{ fill:none; stroke:var(--ring-track); stroke-width:6; }
+.ring-fill{
+fill:none;
+stroke:url(#ringGradient);
+stroke-width:6;
+stroke-linecap:round;
+transition: stroke-dashoffset .3s linear;
   }
-
-  .center-content{
-    position:relative;
-    z-index:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+.center-content{
+position:relative;
+z-index:1;
+display:flex;
+flex-direction:column;
+align-items:center;
   }
-
-  .digits{
-    font-family:'JetBrains Mono', monospace;
-    font-weight:700;
-    font-size:clamp(2.6rem, 9vw, 4.4rem);
-    letter-spacing:1px;
-    display:flex;
-    align-items:center;
-    gap:4px;
-    text-shadow:0 0 40px rgba(255,145,66,0.12);
-    direction:ltr;
+.digits{
+font-family:'JetBrains Mono', monospace;
+font-weight:700;
+font-size:clamp(2.6rem, 9vw, 4.4rem);
+letter-spacing:1px;
+display:flex;
+align-items:center;
+gap:4px;
+text-shadow:0 0 40px rgba(255,145,66,0.12);
+direction:ltr;
   }
-  .digits .colon{
-    color:var(--muted);
-    font-weight:300;
-    transform:translateY(-4px);
+.digits .colon{
+color:var(--muted);
+font-weight:300;
+transform:translateY(-4px);
   }
-  .digits .seg{ min-width:1ch; text-align:center; }
-
-  .mode-label{
-    color:var(--muted);
-    font-size:0.85rem;
-    letter-spacing:1px;
-    margin-top:10px;
-    text-align:center;
-    max-width:260px;
+.digits .seg{ min-width:1ch; text-align:center; }
+.mode-label{
+color:var(--muted);
+font-size:0.85rem;
+letter-spacing:1px;
+margin-top:10px;
+text-align:center;
+max-width:260px;
   }
-
-  .quote-line{
-    color:var(--muted);
-    font-size:0.78rem;
-    margin-top:16px;
-    max-width:280px;
-    text-align:center;
-    opacity:.85;
-    min-height:1.2em;
+.quote-line{
+color:var(--muted);
+font-size:0.78rem;
+margin-top:16px;
+max-width:280px;
+text-align:center;
+opacity:.85;
+min-height:1.2em;
   }
-
-  .celebrate{ animation: burst 0.6s ease; }
-  @keyframes burst{
-    0%{ transform:scale(1); }
-    30%{ transform:scale(1.06); }
-    100%{ transform:scale(1); }
+.celebrate{ animation: burst 0.6s ease; }
+@keyframes burst{
+0%{ transform:scale(1); }
+30%{ transform:scale(1.06); }
+100%{ transform:scale(1); }
   }
-
-  /* ================= Progress labels ================= */
-  .progress-block{
-    width:100%;
-    max-width:520px;
-    margin-bottom:26px;
-    text-align:center;
+/* ================= Progress labels ================= */
+.progress-block{
+width:100%;
+max-width:520px;
+margin-bottom:26px;
+text-align:center;
   }
-  .progress-labels{
-    display:flex;
-    justify-content:space-between;
-    font-size:0.78rem;
-    color:var(--muted);
+.progress-labels{
+display:flex;
+justify-content:space-between;
+font-size:0.78rem;
+color:var(--muted);
   }
-
-  /* ================= Duration picker ================= */
-  .duration-picker{
-    display:none;
-    gap:10px;
-    margin-bottom:22px;
-    flex-wrap:wrap;
-    justify-content:center;
+/* ================= Duration picker ================= */
+.duration-picker{
+display:none;
+gap:10px;
+margin-bottom:22px;
+flex-wrap:wrap;
+justify-content:center;
   }
-  .duration-picker.show{ display:flex; }
-  .dur-btn{
-    background:var(--panel);
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:8px 16px;
-    border-radius:10px;
-    font-family:inherit;
-    font-weight:700;
-    font-size:0.85rem;
-    cursor:pointer;
-    transition:.15s;
+.duration-picker.show{ display:flex; }
+.dur-btn{
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--text);
+padding:8px 16px;
+border-radius:10px;
+font-family:inherit;
+font-weight:700;
+font-size:0.85rem;
+cursor:pointer;
+transition:.15s;
   }
-  .dur-btn:hover{ border-color:var(--amber); color:var(--amber); }
-  .dur-btn.selected{
-    background:var(--amber-dim);
-    border-color:var(--amber);
-    color:var(--amber);
+.dur-btn:hover{ border-color:var(--amber); color:var(--amber); }
+.dur-btn.selected{
+background:var(--amber-dim);
+border-color:var(--amber);
+color:var(--amber);
   }
-
-  /* ================= Controls ================= */
-  .controls{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:18px;
+/* ================= Controls ================= */
+.controls{
+display:flex;
+align-items:center;
+gap:14px;
+margin-bottom:18px;
   }
-  .btn-main{
-    border:none;
-    font-family:inherit;
-    font-weight:700;
-    font-size:1rem;
-    padding:14px 40px;
-    border-radius:14px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    transition:.15s ease;
+.btn-main{
+border:none;
+font-family:inherit;
+font-weight:700;
+font-size:1rem;
+padding:14px 40px;
+border-radius:14px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:8px;
+transition:.15s ease;
   }
-  .btn-main.start{ background:var(--amber); color:#241202; }
-  .btn-main.start:hover{ filter:brightness(1.08); }
-  .btn-main.pause{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); }
-  .btn-main.reset{
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--muted);
-    padding:14px 22px;
-    border-radius:14px;
-    font-family:inherit;
-    cursor:pointer;
-    font-weight:700;
+.btn-main.start{ background:var(--amber); color:#241202; }
+.btn-main.start:hover{ filter:brightness(1.08); }
+.btn-main.pause{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); }
+.btn-main.reset{
+background:transparent;
+border:1px solid var(--line);
+color:var(--muted);
+padding:14px 22px;
+border-radius:14px;
+font-family:inherit;
+cursor:pointer;
+font-weight:700;
   }
-  .btn-main.reset:hover{ color:var(--danger); border-color:var(--danger); }
-
-  .status-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:var(--mint-dim);
-    color:var(--mint);
-    padding:7px 18px;
-    border-radius:20px;
-    font-size:0.85rem;
-    font-weight:700;
-    margin-bottom:34px;
+.btn-main.reset:hover{ color:var(--danger); border-color:var(--danger); }
+.status-pill{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:var(--mint-dim);
+color:var(--mint);
+padding:7px 18px;
+border-radius:20px;
+font-size:0.85rem;
+font-weight:700;
+margin-bottom:34px;
   }
-  .status-pill.idle{ background:var(--panel-2); color:var(--muted); }
-  .status-pill .pulse{
-    width:8px;height:8px;border-radius:50%;
-    background:currentColor;
+.status-pill.idle{ background:var(--panel-2); color:var(--muted); }
+.status-pill .pulse{
+width:8px;height:8px;border-radius:50%;
+background:currentColor;
   }
-  .status-pill.studying .pulse{ animation:pulse 1.4s infinite; }
-  @keyframes pulse{
-    0%,100%{ opacity:1; transform:scale(1); }
-    50%{ opacity:.4; transform:scale(1.4); }
+.status-pill.studying .pulse{ animation:pulse 1.4s infinite; }
+@keyframes pulse{
+0%,100%{ opacity:1; transform:scale(1); }
+50%{ opacity:.4; transform:scale(1.4); }
   }
-
-  kbd{
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    border-radius:5px;
-    padding:1px 6px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.72rem;
-    color:var(--muted);
+kbd{
+background:var(--panel-2);
+border:1px solid var(--line);
+border-radius:5px;
+padding:1px 6px;
+font-family:'JetBrains Mono', monospace;
+font-size:0.72rem;
+color:var(--muted);
   }
-  .shortcuts-hint{
-    color:var(--muted);
-    font-size:0.75rem;
-    margin-bottom:30px;
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    justify-content:center;
+.shortcuts-hint{
+color:var(--muted);
+font-size:0.75rem;
+margin-bottom:30px;
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
   }
-
-  /* ================= Toolbelt ================= */
-  .toolbelt{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    justify-content:center;
+/* ================= Toolbelt ================= */
+.toolbelt{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
   }
-  .tool-btn{
-    background:var(--panel);
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:10px 18px;
-    border-radius:12px;
-    font-family:inherit;
-    font-size:0.85rem;
-    font-weight:700;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    transition:.15s;
+.tool-btn{
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--text);
+padding:10px 18px;
+border-radius:12px;
+font-family:inherit;
+font-size:0.85rem;
+font-weight:700;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:7px;
+transition:.15s;
   }
-  .tool-btn:hover{ border-color:#3a4250; }
-  .tool-btn.icon-only{ padding:10px 12px; }
-  .tool-btn.muted{ opacity:.55; }
-
-  /* ================= Panels (tasks / history) ================= */
-  .panels-row{
-    width:100%;
-    max-width:820px;
-    display:flex;
-    gap:18px;
-    margin-top:26px;
-    flex-wrap:wrap;
-    justify-content:center;
+.tool-btn:hover{ border-color:#3a4250; }
+.tool-btn.icon-only{ padding:10px 12px; }
+.tool-btn.muted{ opacity:.55; }
+/* ================= Panels (tasks / history) ================= */
+.panels-row{
+width:100%;
+max-width:820px;
+display:flex;
+gap:18px;
+margin-top:26px;
+flex-wrap:wrap;
+justify-content:center;
   }
-  .panel-box{
-    flex:1;
-    min-width:280px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:18px;
-    display:none;
+.panel-box{
+flex:1;
+min-width:280px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+display:none;
   }
-  .panel-box.show{ display:block; }
-  .panel-box h3{ font-size:0.95rem; margin-bottom:12px; color:var(--text); }
-
-  .task-add{ display:flex; gap:8px; margin-bottom:12px; }
-  .task-add input{
-    flex:1;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:10px 12px;
-    border-radius:10px;
-    font-family:inherit;
-    font-size:0.85rem;
+.panel-box.show{ display:block; }
+.panel-box h3{ font-size:0.95rem; margin-bottom:12px; color:var(--text); }
+.task-add{ display:flex; gap:8px; margin-bottom:12px; }
+.task-add input{
+flex:1;
+background:var(--panel-2);
+border:1px solid var(--line);
+color:var(--text);
+padding:10px 12px;
+border-radius:10px;
+font-family:inherit;
+font-size:0.85rem;
   }
-  .task-add input:focus{ outline:none; border-color:var(--amber); }
-  .task-add button{
-    background:var(--amber);
-    color:#241202;
-    border:none;
-    border-radius:10px;
-    padding:0 16px;
-    font-weight:800;
-    cursor:pointer;
-    font-family:inherit;
+.task-add input:focus{ outline:none; border-color:var(--amber); }
+.task-add button{
+background:var(--amber);
+color:#241202;
+border:none;
+border-radius:10px;
+padding:0 16px;
+font-weight:800;
+cursor:pointer;
+font-family:inherit;
   }
-  .task-item{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 4px;
-    border-bottom:1px solid var(--line);
-    font-size:0.88rem;
+.task-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:9px 4px;
+border-bottom:1px solid var(--line);
+font-size:0.88rem;
   }
-  .task-item:last-child{ border-bottom:none; }
-  .task-item input[type="checkbox"]{
-    width:17px;height:17px;
-    accent-color: var(--mint);
-    cursor:pointer;
-    flex-shrink:0;
+.task-item:last-child{ border-bottom:none; }
+.task-item input[type="checkbox"]{
+width:17px;height:17px;
+accent-color: var(--mint);
+cursor:pointer;
+flex-shrink:0;
   }
-  .task-item span{ flex:1; }
-  .task-item.done span{ color:var(--muted); text-decoration:line-through; }
-  .task-item button{
-    background:none;
-    border:none;
-    color:var(--muted);
-    cursor:pointer;
-    font-size:1rem;
+.task-item span{ flex:1; }
+.task-item.done span{ color:var(--muted); text-decoration:line-through; }
+.task-item button{
+background:none;
+border:none;
+color:var(--muted);
+cursor:pointer;
+font-size:1rem;
   }
-  .task-item button:hover{ color:var(--danger); }
-  .empty-tasks, .empty-history{ color:var(--muted); font-size:0.8rem; text-align:center; padding:10px 0; }
-
-  .history-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:8px 2px;
-    border-bottom:1px solid var(--line);
-    font-size:0.8rem;
-    gap:8px;
+.task-item button:hover{ color:var(--danger); }
+.empty-tasks, .empty-history{ color:var(--muted); font-size:0.8rem; text-align:center; padding:10px 0; }
+.history-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 2px;
+border-bottom:1px solid var(--line);
+font-size:0.8rem;
+gap:8px;
   }
-  .history-item:last-child{ border-bottom:none; }
-  .history-item .tag{
-    font-size:0.68rem;
-    padding:2px 8px;
-    border-radius:8px;
-    background:var(--mint-dim);
-    color:var(--mint);
-    white-space:nowrap;
+.history-item:last-child{ border-bottom:none; }
+.history-item .tag{
+font-size:0.68rem;
+padding:2px 8px;
+border-radius:8px;
+background:var(--mint-dim);
+color:var(--mint);
+white-space:nowrap;
   }
-  .history-item .tag.timer{ background:var(--amber-dim); color:var(--amber); }
-  .history-item .date{ color:var(--muted); font-size:0.72rem; }
-  .history-clear{
-    display:block;
-    margin-top:10px;
-    background:none;
-    border:1px solid var(--line);
-    color:var(--muted);
-    padding:6px 12px;
-    border-radius:8px;
-    font-family:inherit;
-    font-size:0.72rem;
-    cursor:pointer;
-    width:100%;
+.history-item .tag.timer{ background:var(--amber-dim); color:var(--amber); }
+.history-item .date{ color:var(--muted); font-size:0.72rem; }
+.history-clear{
+display:block;
+margin-top:10px;
+background:none;
+border:1px solid var(--line);
+color:var(--muted);
+padding:6px 12px;
+border-radius:8px;
+font-family:inherit;
+font-size:0.72rem;
+cursor:pointer;
+width:100%;
   }
-  .history-clear:hover{ color:var(--danger); border-color:var(--danger); }
-
-  /* ================= Footer ================= */
-  .footer-bar{
-    position:fixed;
-    bottom:0; left:0; right:0;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 20px;
-    font-size:0.75rem;
-    color:var(--muted);
-    background:linear-gradient(0deg, rgba(13,16,19,0.95), transparent);
+.history-clear:hover{ color:var(--danger); border-color:var(--danger); }
+/* ================= Footer ================= */
+.footer-bar{
+position:fixed;
+bottom:0; left:0; right:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 20px;
+font-size:0.75rem;
+color:var(--muted);
+background:linear-gradient(0deg, rgba(13,16,19,0.95), transparent);
   }
-  .footer-bar .ok{ color:var(--mint); display:flex; align-items:center; gap:6px; }
-  .footer-bar .ok::before{ content:""; width:7px;height:7px;border-radius:50%; background:var(--mint); }
-
-  /* ================= Focus mode ================= */
-  body.focus-mode .topbar,
-  body.focus-mode .stats-strip,
-  body.focus-mode .goal-panel,
-  body.focus-mode .duration-picker,
-  body.focus-mode .toolbelt,
-  body.focus-mode .panels-row,
-  body.focus-mode .footer-bar,
-  body.focus-mode .shortcuts-hint{
-    display:none !important;
+.footer-bar .ok{ color:var(--mint); display:flex; align-items:center; gap:6px; }
+.footer-bar .ok::before{ content:""; width:7px;height:7px;border-radius:50%; background:var(--mint); }
+/* ================= Focus mode ================= */
+body.focus-mode .topbar,
+body.focus-mode .stats-strip,
+body.focus-mode .goal-panel,
+body.focus-mode .duration-picker,
+body.focus-mode .toolbelt,
+body.focus-mode .panels-row,
+body.focus-mode .footer-bar,
+body.focus-mode .shortcuts-hint{
+display:none !important;
   }
-  body.focus-mode{
-    justify-content:center;
-    padding-bottom:28px;
+body.focus-mode{
+justify-content:center;
+padding-bottom:28px;
   }
-  body.focus-mode .clock-wrap{ width:560px; height:560px; }
-  .exit-focus{
-    display:none;
-    position:fixed;
-    top:20px;
-    left:20px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    color:var(--muted);
-    padding:8px 16px;
-    border-radius:10px;
-    font-family:inherit;
-    font-size:0.8rem;
-    cursor:pointer;
+body.focus-mode .clock-wrap{ width:560px; height:560px; }
+.exit-focus{
+display:none;
+position:fixed;
+top:20px;
+left:20px;
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--muted);
+padding:8px 16px;
+border-radius:10px;
+font-family:inherit;
+font-size:0.8rem;
+cursor:pointer;
   }
-  body.focus-mode .exit-focus{ display:block; }
-
-  ::selection{ background:var(--amber); color:#241202; }
-
-  @media (max-width:600px){
-    .topbar{ justify-content:center; }
-    .brand{ order:1; }
-    .tabs{ order:2; overflow-x:auto; }
-    .focus-btn{ order:3; }
+body.focus-mode .exit-focus{ display:block; }
+::selection{ background:var(--amber); color:#241202; }
+@media (max-width:600px){
+.topbar{ justify-content:center; }
+.brand{ order:1; }
+.tabs{ order:2; overflow-x:auto; }
+.focus-btn{ order:3; }
   }
 </style>
 </head>
 <body>
-
-  <button class="exit-focus" id="exitFocus">✕ خروج من وضع التركيز</button>
-
-  <div class="topbar">
-    <div class="brand"><span class="dot"></span>مؤقت<span class="accent"> المذاكرة</span></div>
-    <div class="tabs">
-      <button class="tab-btn active" data-mode="timer">⏱ مؤقّت</button>
-      <button class="tab-btn" data-mode="stopwatch">⏳ ساعة إيقاف</button>
-      <button class="tab-btn" data-mode="pomodoro">🍅 بومودورو</button>
-    </div>
-    <button class="focus-btn" id="focusToggle">⛶ وضع التركيز</button>
-  </div>
-
-  <div class="stats-strip">
-    <div class="stat-card amber">
-      <div class="num" id="statToday">0</div>
-      <div class="lbl">دقيقة مذاكرة اليوم</div>
-    </div>
-    <div class="stat-card mint">
-      <div class="num" id="statWeek">0</div>
-      <div class="lbl">ساعة هذا الأسبوع</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" id="statMonth">0</div>
-      <div class="lbl">ساعة هذا الشهر</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" id="statStreak">0</div>
-      <div class="lbl">دورات بومودورو متتالية</div>
-    </div>
-  </div>
-
-  <div class="goal-panel">
-    <div class="goal-top">
-      <div class="goal-title">🎯 هدف المذاكرة الأسبوعي</div>
-      <div class="goal-edit">
-        <span>الهدف:</span>
-        <input type="number" id="goalInput" min="1" max="100" step="0.5" value="10">
-        <span>ساعة / أسبوع</span>
-        <button id="goalSaveBtn">حفظ</button>
-      </div>
-    </div>
-    <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
-    <div class="goal-msg" id="goalMsg">ذاكرت 0 من 10 ساعة هذا الأسبوع</div>
-  </div>
-
-  <div class="stage">
-
-    <div class="duration-picker" id="durationPicker">
-      <button class="dur-btn" data-min="15">15 د</button>
-      <button class="dur-btn selected" data-min="25">25 د</button>
-      <button class="dur-btn" data-min="45">45 د</button>
-      <button class="dur-btn" data-min="60">60 د</button>
-      <button class="dur-btn" data-min="90">90 د</button>
-    </div>
-
-    <div class="clock-wrap" id="clockWrap">
-      <svg class="ring-svg" viewBox="0 0 200 200">
-        <defs>
-          <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff9142"/>
-            <stop offset="100%" stop-color="#35d0a0"/>
-          </linearGradient>
-        </defs>
-        <circle class="ring-track" cx="100" cy="100" r="92"></circle>
-        <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="92"
-                stroke-dasharray="578" stroke-dashoffset="578"></circle>
-      </svg>
-      <div class="center-content" id="centerContent">
-        <div class="digits">
-          <span class="seg" id="hh">00</span><span class="colon">:</span><span class="seg" id="mm">25</span><span class="colon">:</span><span class="seg" id="ss">00</span>
-        </div>
-        <div class="mode-label" id="modeLabel">جلسة مذاكرة — 25 دقيقة</div>
-        <div class="quote-line" id="quoteLine">ابدأ الآن، لا تنتظر اللحظة المثالية.</div>
-      </div>
-    </div>
-
-    <div class="progress-block">
-      <div class="progress-labels">
-        <span id="elapsedLabel">0 د منقضية</span>
-        <span id="remainingLabel">25 د متبقية</span>
-      </div>
-    </div>
-
-    <div class="status-pill idle" id="statusPill"><span class="pulse"></span><span id="statusText">لم تبدأ بعد</span></div>
-
-    <div class="controls">
-      <button class="btn-main reset" id="resetBtn">↺ إعادة</button>
-      <button class="btn-main start" id="startBtn">▶ ابدأ</button>
-    </div>
-
-    <div class="shortcuts-hint">
-      <span><kbd>Space</kbd> ابدأ / إيقاف</span>
-      <span><kbd>R</kbd> إعادة</span>
-      <span><kbd>F</kbd> وضع التركيز</span>
-    </div>
-
-    <div class="toolbelt">
-      <button class="tool-btn" id="tasksToggle">☰ المهام</button>
-      <button class="tool-btn" id="historyToggle">📜 السجل</button>
-      <button class="tool-btn icon-only" id="soundToggle">🔔</button>
-      <button class="tool-btn icon-only muted" id="pomoInfo" title="دورات بومودورو" style="display:none;">🍅×0</button>
-    </div>
-
-    <div class="panels-row">
-      <div class="panel-box" id="tasksPanel">
-        <h3>مهام هذه الجلسة</h3>
-        <div class="task-add">
-          <input type="text" id="taskInput" placeholder="أضف مهمة جديدة...">
-          <button id="taskAddBtn">إضافة</button>
-        </div>
-        <div id="taskList"></div>
-      </div>
-
-      <div class="panel-box" id="historyPanel">
-        <h3>سجل الجلسات</h3>
-        <div id="historyList"></div>
-        <button class="history-clear" id="historyClearBtn">مسح كل البيانات المحفوظة</button>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="footer-bar">
-    <span class="ok">كل شيء يعمل بشكل طبيعي — بياناتك محفوظة على هذا الجهاز</span>
-    <span id="clockNow"></span>
-  </div>
-
+<button class="exit-focus" id="exitFocus">✕ خروج من وضع التركيز</button>
+<div class="topbar">
+<div class="brand"><span class="dot"></span>مؤقت<span class="accent"> المذاكرة</span></div>
+<div class="tabs">
+<button class="tab-btn active" data-mode="timer">⏱ مؤقّت</button>
+<button class="tab-btn" data-mode="stopwatch">⏳ ساعة إيقاف</button>
+<button class="tab-btn" data-mode="pomodoro">🍅 بومودورو</button>
+</div>
+<button class="focus-btn" id="focusToggle">⛶ وضع التركيز</button>
+</div>
+<div class="stats-strip">
+<div class="stat-card amber">
+<div class="num" id="statToday">0</div>
+<div class="lbl">دقيقة مذاكرة اليوم</div>
+</div>
+<div class="stat-card mint">
+<div class="num" id="statWeek">0</div>
+<div class="lbl">ساعة هذا الأسبوع</div>
+</div>
+<div class="stat-card">
+<div class="num" id="statMonth">0</div>
+<div class="lbl">ساعة هذا الشهر</div>
+</div>
+<div class="stat-card">
+<div class="num" id="statStreak">0</div>
+<div class="lbl">دورات بومودورو متتالية</div>
+</div>
+</div>
+<div class="goal-panel">
+<div class="goal-top">
+<div class="goal-title">🎯 هدف المذاكرة الأسبوعي</div>
+<div class="goal-edit">
+<span>الهدف:</span>
+<input type="number" id="goalInput" min="1" max="100" step="0.5" value="10">
+<span>ساعة / أسبوع</span>
+<button id="goalSaveBtn">حفظ</button>
+</div>
+</div>
+<div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+<div class="goal-msg" id="goalMsg">ذاكرت 0 من 10 ساعة هذا الأسبوع</div>
+</div>
+<div class="stage">
+<div class="duration-picker show" id="durationPicker">
+<button class="dur-btn" data-min="15">15 د</button>
+<button class="dur-btn selected" data-min="25">25 د</button>
+<button class="dur-btn" data-min="45">45 د</button>
+<button class="dur-btn" data-min="60">60 د</button>
+<button class="dur-btn" data-min="90">90 د</button>
+</div>
+<div class="clock-wrap" id="clockWrap">
+<svg class="ring-svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ff9142"/>
+<stop offset="100%" stop-color="#35d0a0"/>
+</linearGradient>
+</defs>
+<circle class="ring-track" cx="100" cy="100" r="92"></circle>
+<circle class="ring-fill" id="ringFill" cx="100" cy="100" r="92"
+stroke-dasharray="578" stroke-dashoffset="578"></circle>
+</svg>
+<div class="center-content" id="centerContent">
+<div class="digits">
+<span class="seg" id="hh">00</span><span class="colon">:</span><span class="seg" id="mm">25</span><span class="colon">:</span><span class="seg" id="ss">00</span>
+</div>
+<div class="mode-label" id="modeLabel">جلسة مذاكرة — 25 دقيقة</div>
+<div class="quote-line" id="quoteLine">ابدأ الآن، لا تنتظر اللحظة المثالية.</div>
+</div>
+</div>
+<div class="progress-block">
+<div class="progress-labels">
+<span id="elapsedLabel">0 د منقضية</span>
+<span id="remainingLabel">25 د متبقية</span>
+</div>
+</div>
+<div class="status-pill idle" id="statusPill"><span class="pulse"></span><span id="statusText">لم تبدأ بعد</span></div>
+<div class="controls">
+<button class="btn-main reset" id="resetBtn">↺ إعادة</button>
+<button class="btn-main start" id="startBtn">▶ ابدأ</button>
+</div>
+<div class="shortcuts-hint">
+<span><kbd>Space</kbd> ابدأ / إيقاف</span>
+<span><kbd>R</kbd> إعادة</span>
+<span><kbd>F</kbd> وضع التركيز</span>
+</div>
+<div class="toolbelt">
+<button class="tool-btn" id="tasksToggle">☰ المهام</button>
+<button class="tool-btn" id="historyToggle">📜 السجل</button>
+<button class="tool-btn icon-only" id="soundToggle">🔔</button>
+<button class="tool-btn icon-only muted" id="pomoInfo" title="دورات بومودورو" style="display:none;">🍅×0</button>
+</div>
+<div class="panels-row">
+<div class="panel-box" id="tasksPanel">
+<h3>مهام هذه الجلسة</h3>
+<div class="task-add">
+<input type="text" id="taskInput" placeholder="أضف مهمة جديدة...">
+<button id="taskAddBtn">إضافة</button>
+</div>
+<div id="taskList"></div>
+</div>
+<div class="panel-box" id="historyPanel">
+<h3>سجل الجلسات</h3>
+<div id="historyList"></div>
+<button class="history-clear" id="historyClearBtn">مسح كل البيانات المحفوظة</button>
+</div>
+</div>
+</div>
+<div class="footer-bar">
+<span class="ok" id="storageStatus">جارِ تحميل بياناتك المحفوظة...</span>
+<span id="clockNow"></span>
+</div>
 <script>
 (function(){
-  // ================= Persistence keys =================
-  const KEY_SESSIONS = 'stw_sessions_v1';
-  const KEY_GOAL = 'stw_weekly_goal_v1';
+// ================= Persistence (window.storage, personal/non-shared) =================
+const KEY_SESSIONS = 'sessions';
+const KEY_GOAL = 'weekly_goal';
 
-  function loadSessions(){
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function withRetry(fn, attempts, label){
+    let lastErr = null;
+    for(let i=0; i<attempts; i++){
+      try{
+        return await fn();
+      }catch(e){
+        lastErr = e;
+        console.error(label + ' attempt ' + (i+1) + ' failed', e);
+        if(i < attempts-1) await sleep(600 * Math.pow(2, i));
+      }
+    }
+    throw lastErr;
+  }
+
+async function loadSessions(){
     try{
-      const raw = localStorage.getItem(KEY_SESSIONS);
-      return raw ? JSON.parse(raw) : [];
+      const result = await withRetry(() => window.storage.get(KEY_SESSIONS, false), 3, 'load sessions');
+      return result && result.value ? JSON.parse(result.value) : [];
     }catch(e){ return []; }
   }
-  function saveSessions(arr){
-    try{ localStorage.setItem(KEY_SESSIONS, JSON.stringify(arr)); }catch(e){}
-  }
-  function loadGoalHours(){
+async function saveSessions(arr){
     try{
-      const raw = localStorage.getItem(KEY_GOAL);
-      const v = raw ? parseFloat(raw) : 10;
+      await withRetry(() => window.storage.set(KEY_SESSIONS, JSON.stringify(arr), false), 3, 'save sessions');
+      return true;
+    }catch(e){
+      console.error('save sessions failed after retries', e);
+      return false;
+    }
+  }
+async function loadGoalHours(){
+    try{
+      const result = await withRetry(() => window.storage.get(KEY_GOAL, false), 3, 'load goal');
+      const v = result && result.value ? parseFloat(result.value) : 10;
       return isNaN(v) ? 10 : v;
     }catch(e){ return 10; }
   }
-  function saveGoalHours(v){
-    try{ localStorage.setItem(KEY_GOAL, String(v)); }catch(e){}
+async function saveGoalHours(v){
+    try{
+      await withRetry(() => window.storage.set(KEY_GOAL, String(v), false), 3, 'save goal');
+      return true;
+    }catch(e){
+      console.error('save goal failed after retries', e);
+      return false;
+    }
   }
 
-  // ================= State =================
-  let mode = 'timer';
-  let running = false;
-  let intervalId = null;
-  let soundOn = true;
+// ================= State =================
+let mode = 'timer';
+let running = false;
+let intervalId = null;
+let soundOn = true;
+let timerTotalSec = 25 * 60;
+let timerRemainingSec = timerTotalSec;
+let stopwatchElapsedSec = 0;
+const POMO_WORK = 25 * 60;
+const POMO_BREAK = 5 * 60;
+let pomoPhase = 'work';
+let pomoRemainingSec = POMO_WORK;
+let pomoStreak = 0;
+let tasks = [];
+let sessions = [];          // loaded async on init
+let weeklyGoalHours = 10;   // loaded async on init
+let liveSessionSeconds = 0; // elapsed seconds of the run currently in progress (not yet saved)
 
-  let timerTotalSec = 25 * 60;
-  let timerRemainingSec = timerTotalSec;
-
-  let stopwatchElapsedSec = 0;
-
-  const POMO_WORK = 25 * 60;
-  const POMO_BREAK = 5 * 60;
-  let pomoPhase = 'work';
-  let pomoRemainingSec = POMO_WORK;
-  let pomoStreak = 0;
-
-  let tasks = [];
-  let sessions = loadSessions();       // [{ts, minutes, tag, label}]
-  let weeklyGoalHours = loadGoalHours();
-
-  const QUOTES_IDLE = [
-    'ابدأ الآن، لا تنتظر اللحظة المثالية.',
-    'كل دقيقة تركيز اليوم فرق تحسه بكرة.',
-    'خطوة صغيرة كل يوم تجيب نتيجة كبيرة.',
-    'ركّز على المهمة اللي قدامك بس.',
-    'الاستمرارية أقوى من الحماس المؤقت.'
+const QUOTES_IDLE = [
+'ابدأ الآن، لا تنتظر اللحظة المثالية.',
+'كل دقيقة تركيز اليوم فرق تحسه بكرة.',
+'خطوة صغيرة كل يوم تجيب نتيجة كبيرة.',
+'ركّز على المهمة اللي قدامك بس.',
+'الاستمرارية أقوى من الحماس المؤقت.'
   ];
-  const QUOTES_DONE = [
-    'أحسنت، جلسة ناجحة 🎉',
-    'استمر، أنت في الطريق الصح.',
-    'وقت مركّز فعلاً، خد نفس وكمّل.',
-    'رصيدك من التركيز بيزيد.',
+const QUOTES_DONE = [
+'أحسنت، جلسة ناجحة 🎉',
+'استمر، أنت في الطريق الصح.',
+'وقت مركّز فعلاً، خد نفس وكمّل.',
+'رصيدك من التركيز بيزيد.',
   ];
 
-  // ================= DOM =================
-  const hhEl = document.getElementById('hh');
-  const mmEl = document.getElementById('mm');
-  const ssEl = document.getElementById('ss');
-  const modeLabel = document.getElementById('modeLabel');
-  const quoteLine = document.getElementById('quoteLine');
-  const elapsedLabel = document.getElementById('elapsedLabel');
-  const remainingLabel = document.getElementById('remainingLabel');
-  const ringFill = document.getElementById('ringFill');
-  const centerContent = document.getElementById('centerContent');
-  const statusPill = document.getElementById('statusPill');
-  const statusText = document.getElementById('statusText');
-  const startBtn = document.getElementById('startBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const durationPicker = document.getElementById('durationPicker');
-  const pomoInfo = document.getElementById('pomoInfo');
-  const soundToggle = document.getElementById('soundToggle');
-  const tasksToggle = document.getElementById('tasksToggle');
-  const tasksPanel = document.getElementById('tasksPanel');
-  const historyToggle = document.getElementById('historyToggle');
-  const historyPanel = document.getElementById('historyPanel');
-  const historyList = document.getElementById('historyList');
-  const historyClearBtn = document.getElementById('historyClearBtn');
-  const taskInput = document.getElementById('taskInput');
-  const taskAddBtn = document.getElementById('taskAddBtn');
-  const taskList = document.getElementById('taskList');
-  const clockNow = document.getElementById('clockNow');
-  const focusToggle = document.getElementById('focusToggle');
-  const exitFocus = document.getElementById('exitFocus');
-  const statToday = document.getElementById('statToday');
-  const statWeek = document.getElementById('statWeek');
-  const statMonth = document.getElementById('statMonth');
-  const statStreak = document.getElementById('statStreak');
-  const goalInput = document.getElementById('goalInput');
-  const goalSaveBtn = document.getElementById('goalSaveBtn');
-  const goalFill = document.getElementById('goalFill');
-  const goalMsg = document.getElementById('goalMsg');
+// ================= DOM =================
+const hhEl = document.getElementById('hh');
+const mmEl = document.getElementById('mm');
+const ssEl = document.getElementById('ss');
+const modeLabel = document.getElementById('modeLabel');
+const quoteLine = document.getElementById('quoteLine');
+const elapsedLabel = document.getElementById('elapsedLabel');
+const remainingLabel = document.getElementById('remainingLabel');
+const ringFill = document.getElementById('ringFill');
+const centerContent = document.getElementById('centerContent');
+const statusPill = document.getElementById('statusPill');
+const statusText = document.getElementById('statusText');
+const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
+const durationPicker = document.getElementById('durationPicker');
+const pomoInfo = document.getElementById('pomoInfo');
+const soundToggle = document.getElementById('soundToggle');
+const tasksToggle = document.getElementById('tasksToggle');
+const tasksPanel = document.getElementById('tasksPanel');
+const historyToggle = document.getElementById('historyToggle');
+const historyPanel = document.getElementById('historyPanel');
+const historyList = document.getElementById('historyList');
+const historyClearBtn = document.getElementById('historyClearBtn');
+const taskInput = document.getElementById('taskInput');
+const taskAddBtn = document.getElementById('taskAddBtn');
+const taskList = document.getElementById('taskList');
+const clockNow = document.getElementById('clockNow');
+const focusToggle = document.getElementById('focusToggle');
+const exitFocus = document.getElementById('exitFocus');
+const statToday = document.getElementById('statToday');
+const statWeek = document.getElementById('statWeek');
+const statMonth = document.getElementById('statMonth');
+const statStreak = document.getElementById('statStreak');
+const goalInput = document.getElementById('goalInput');
+const goalSaveBtn = document.getElementById('goalSaveBtn');
+const goalFill = document.getElementById('goalFill');
+const goalMsg = document.getElementById('goalMsg');
+const storageStatus = document.getElementById('storageStatus');
 
-  const RING_CIRC = 2 * Math.PI * 92;
+const RING_CIRC = 2 * Math.PI * 92;
 
-  function pad(n){ return String(Math.floor(n)).padStart(2,'0'); }
-  function fmtHMS(totalSeconds){
+function pad(n){ return String(Math.floor(n)).padStart(2,'0'); }
+function fmtHMS(totalSeconds){
     const h = Math.floor(totalSeconds/3600);
     const m = Math.floor((totalSeconds%3600)/60);
     const s = Math.floor(totalSeconds%60);
     return {h, m, s};
   }
-  function setDigits(totalSeconds){
+function setDigits(totalSeconds){
     const {h,m,s} = fmtHMS(totalSeconds);
     hhEl.textContent = pad(h);
     mmEl.textContent = pad(m);
     ssEl.textContent = pad(s);
   }
-  function setRing(pct){
+function setRing(pct){
     const offset = RING_CIRC - (Math.min(Math.max(pct,0),100)/100) * RING_CIRC;
     ringFill.style.strokeDashoffset = offset;
   }
-  function randomFrom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-
-  function beep(){
+function randomFrom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function beep(){
     if(!soundOn) return;
     try{
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -881,8 +863,7 @@
       o.stop(ctx.currentTime + 0.55);
     }catch(e){}
   }
-
-  function setStatus(state){
+function setStatus(state){
     statusPill.classList.remove('idle','studying');
     if(state === 'idle'){
       statusPill.classList.add('idle');
@@ -896,28 +877,26 @@
     }
   }
 
-  // ================= Date helpers =================
-  function isSameDay(a, b){
+// ================= Date helpers =================
+function isSameDay(a, b){
     return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
   }
-  // Week starts Saturday (common convention in Egypt)
-  function getWeekStart(d){
+function getWeekStart(d){
     const day = d.getDay(); // 0=Sun ... 6=Sat
     const diff = (day - 6 + 7) % 7; // days since last Saturday
     const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - diff);
     start.setHours(0,0,0,0);
     return start;
   }
-  function getMonthStart(d){
+function getMonthStart(d){
     return new Date(d.getFullYear(), d.getMonth(), 1, 0,0,0,0);
   }
 
-  // ================= Stats computation =================
-  function refreshAllStats(){
+// ================= Stats computation =================
+function refreshAllStats(){
     const now = new Date();
     const weekStart = getWeekStart(now);
     const monthStart = getMonthStart(now);
-
     let todayMin = 0, weekMin = 0, monthMin = 0;
     sessions.forEach(s=>{
       const d = new Date(s.ts);
@@ -925,22 +904,23 @@
       if(d >= weekStart) weekMin += s.minutes;
       if(d >= monthStart) monthMin += s.minutes;
     });
-
+    // fold in the run currently in progress (not saved yet) so the numbers visibly move live
+    const liveMin = running ? (liveSessionSeconds/60) : 0;
+    todayMin += liveMin;
+    weekMin += liveMin;
+    monthMin += liveMin;
     statToday.textContent = Math.round(todayMin);
     statWeek.textContent = (weekMin/60).toFixed(1);
     statMonth.textContent = (monthMin/60).toFixed(1);
     statStreak.textContent = pomoStreak;
 
-    // Weekly goal
     const goalMinutes = weeklyGoalHours * 60;
     const pct = goalMinutes > 0 ? Math.min(100, (weekMin/goalMinutes)*100) : 0;
     goalFill.style.width = pct + '%';
     goalFill.classList.remove('behind','done');
-
     const dayIdx = (now.getDay() - 6 + 7) % 7; // 0 = Saturday
     const daysLeftIncludingToday = 7 - dayIdx;
     const remainingHours = Math.max(0, weeklyGoalHours - weekMin/60);
-
     if(weekMin >= goalMinutes){
       goalFill.classList.add('done');
       goalMsg.className = 'goal-msg ok';
@@ -955,16 +935,21 @@
     }
   }
 
-  function logSession(label, minutes, tag){
+async function logSession(label, minutes, tag){
     if(minutes <= 0) return;
     sessions.push({ ts: Date.now(), minutes, tag, label });
-    saveSessions(sessions);
+    const ok = await saveSessions(sessions);
+    if(ok){
+      storageStatus.textContent = 'كل شيء يعمل بشكل طبيعي — بياناتك محفوظة';
+    } else {
+      storageStatus.textContent = 'تعذّر حفظ الجلسة على السيرفر، هيتم عرضها الآن لكن قد لا تُحفظ دائمًا';
+    }
     refreshAllStats();
     renderHistory();
   }
 
-  // ================= Render per mode =================
-  function render(){
+// ================= Render per mode =================
+function render(){
     if(mode === 'timer'){
       setDigits(timerRemainingSec);
       const elapsed = timerTotalSec - timerRemainingSec;
@@ -992,8 +977,9 @@
     }
   }
 
-  // ================= Tick =================
-  function tick(){
+// ================= Tick =================
+function tick(){
+    liveSessionSeconds++;
     if(mode === 'timer'){
       if(timerRemainingSec > 0){
         timerRemainingSec--;
@@ -1004,6 +990,7 @@
         statusText.textContent = 'انتهت الجلسة 🎉';
         quoteLine.textContent = randomFrom(QUOTES_DONE);
         celebrate();
+        liveSessionSeconds = 0;
         logSession('مؤقّت', Math.round(timerTotalSec/60), 'timer');
       }
     } else if(mode === 'stopwatch'){
@@ -1016,6 +1003,7 @@
         celebrate();
         if(pomoPhase === 'work'){
           pomoStreak++;
+          liveSessionSeconds = 0;
           logSession('بومودورو (تركيز)', 25, 'pomo');
           pomoPhase = 'break';
           pomoRemainingSec = POMO_BREAK;
@@ -1028,15 +1016,14 @@
       }
     }
     render();
+    refreshAllStats();
   }
-
-  function celebrate(){
+function celebrate(){
     centerContent.classList.remove('celebrate');
     void centerContent.offsetWidth;
     centerContent.classList.add('celebrate');
   }
-
-  function startRunning(){
+function startRunning(){
     running = true;
     intervalId = setInterval(tick, 1000);
     startBtn.innerHTML = '⏸ إيقاف مؤقت';
@@ -1044,16 +1031,14 @@
     startBtn.classList.add('pause');
     setStatus('running');
   }
-
-  function stopRunning(){
+function stopRunning(){
     running = false;
     clearInterval(intervalId);
     startBtn.innerHTML = '▶ استئناف';
     startBtn.classList.remove('pause');
     startBtn.classList.add('start');
   }
-
-  function handleStartStop(){
+function handleStartStop(){
     if(running){
       stopRunning();
       setStatus('paused');
@@ -1064,8 +1049,7 @@
       startRunning();
     }
   }
-
-  function handleReset(){
+async function handleReset(){
     const wasRunning = running;
     stopRunning();
     startBtn.innerHTML = '▶ ابدأ';
@@ -1074,7 +1058,7 @@
     } else if(mode === 'stopwatch'){
       if(wasRunning || stopwatchElapsedSec > 0){
         const mins = Math.round(stopwatchElapsedSec/60);
-        if(mins > 0) logSession('ساعة إيقاف', mins, 'stopwatch');
+        if(mins > 0) await logSession('ساعة إيقاف', mins, 'stopwatch');
       }
       stopwatchElapsedSec = 0;
     } else if(mode === 'pomodoro'){
@@ -1082,35 +1066,35 @@
       pomoRemainingSec = POMO_WORK;
       pomoStreak = 0;
     }
+    liveSessionSeconds = 0;
     setStatus('idle');
     quoteLine.textContent = randomFrom(QUOTES_IDLE);
     refreshAllStats();
     render();
   }
+startBtn.addEventListener('click', handleStartStop);
+resetBtn.addEventListener('click', handleReset);
 
-  startBtn.addEventListener('click', handleStartStop);
-  resetBtn.addEventListener('click', handleReset);
-
-  // ================= Mode switching =================
-  document.querySelectorAll('.tab-btn').forEach(btn=>{
+// ================= Mode switching =================
+document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.addEventListener('click', function(){
       document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
       mode = btn.dataset.mode;
       stopRunning();
+      liveSessionSeconds = 0;
       startBtn.innerHTML = '▶ ابدأ';
       setStatus('idle');
       quoteLine.textContent = randomFrom(QUOTES_IDLE);
-
       durationPicker.classList.toggle('show', mode === 'timer');
       pomoInfo.style.display = mode === 'pomodoro' ? 'flex' : 'none';
-
       render();
+      refreshAllStats();
     });
   });
 
-  // ================= Duration picker =================
-  document.querySelectorAll('.dur-btn').forEach(btn=>{
+// ================= Duration picker =================
+document.querySelectorAll('.dur-btn').forEach(btn=>{
     btn.addEventListener('click', function(){
       document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -1124,19 +1108,18 @@
     });
   });
 
-  // ================= Sound toggle =================
-  soundToggle.addEventListener('click', function(){
+// ================= Sound toggle =================
+soundToggle.addEventListener('click', function(){
     soundOn = !soundOn;
     soundToggle.textContent = soundOn ? '🔔' : '🔕';
     soundToggle.classList.toggle('muted', !soundOn);
   });
 
-  // ================= Tasks panel =================
-  tasksToggle.addEventListener('click', function(){
+// ================= Tasks panel (session-only, not persisted) =================
+tasksToggle.addEventListener('click', function(){
     tasksPanel.classList.toggle('show');
   });
-
-  function renderTasks(){
+function renderTasks(){
     if(tasks.length === 0){
       taskList.innerHTML = '<div class="empty-tasks">لا توجد مهام بعد، أضف أول مهمة للجلسة</div>';
       return;
@@ -1153,21 +1136,18 @@
       taskList.appendChild(row);
     });
   }
-
-  function addTask(){
+function addTask(){
     const val = taskInput.value.trim();
     if(!val) return;
     tasks.push({text: val, done:false});
     taskInput.value = '';
     renderTasks();
   }
-
-  taskAddBtn.addEventListener('click', addTask);
-  taskInput.addEventListener('keydown', function(e){
+taskAddBtn.addEventListener('click', addTask);
+taskInput.addEventListener('keydown', function(e){
     if(e.key === 'Enter') addTask();
   });
-
-  taskList.addEventListener('click', function(e){
+taskList.addEventListener('click', function(e){
     if(e.target.matches('input[type="checkbox"]')){
       const idx = parseInt(e.target.dataset.idx, 10);
       tasks[idx].done = e.target.checked;
@@ -1179,12 +1159,11 @@
     }
   });
 
-  // ================= History panel =================
-  historyToggle.addEventListener('click', function(){
+// ================= History panel =================
+historyToggle.addEventListener('click', function(){
     historyPanel.classList.toggle('show');
   });
-
-  function renderHistory(){
+function renderHistory(){
     if(sessions.length === 0){
       historyList.innerHTML = '<div class="empty-history">لسه ما فيش جلسات مسجّلة</div>';
       return;
@@ -1194,7 +1173,7 @@
     sorted.forEach(h=>{
       const d = new Date(h.ts);
       const dateStr = d.toLocaleDateString('ar-EG', {day:'2-digit', month:'2-digit'}) + ' ' +
-                      d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit', hour12:false});
+        d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit', hour12:false});
       const row = document.createElement('div');
       row.className = 'history-item';
       row.innerHTML = `
@@ -1205,34 +1184,42 @@
       historyList.appendChild(row);
     });
   }
-
-  historyClearBtn.addEventListener('click', function(){
+historyClearBtn.addEventListener('click', async function(){
     if(!confirm('هل أنت متأكد؟ هيتم مسح كل الإحصائيات والسجل المحفوظ نهائيًا.')) return;
     sessions = [];
-    saveSessions(sessions);
+    await saveSessions(sessions);
     pomoStreak = 0;
     refreshAllStats();
     renderHistory();
   });
 
-  // ================= Weekly goal editing =================
-  goalInput.value = weeklyGoalHours;
-  goalSaveBtn.addEventListener('click', function(){
+// ================= Weekly goal editing =================
+goalSaveBtn.addEventListener('click', async function(){
     const v = parseFloat(goalInput.value);
     if(isNaN(v) || v <= 0) return;
     weeklyGoalHours = v;
-    saveGoalHours(v);
+    const originalLabel = goalSaveBtn.textContent;
+    goalSaveBtn.disabled = true;
+    goalSaveBtn.textContent = 'جارِ الحفظ...';
+    const ok = await saveGoalHours(v);
+    goalSaveBtn.disabled = false;
+    goalSaveBtn.textContent = originalLabel;
+    if(ok){
+      storageStatus.textContent = 'تم حفظ الهدف بنجاح';
+    } else {
+      storageStatus.textContent = 'تعذّر حفظ الهدف على السيرفر، هيتم استخدامه في هذه الجلسة فقط';
+    }
     refreshAllStats();
   });
 
-  // ================= Focus mode =================
-  function enterFocus(){ document.body.classList.add('focus-mode'); }
-  function leaveFocus(){ document.body.classList.remove('focus-mode'); }
-  focusToggle.addEventListener('click', enterFocus);
-  exitFocus.addEventListener('click', leaveFocus);
+// ================= Focus mode =================
+function enterFocus(){ document.body.classList.add('focus-mode'); }
+function leaveFocus(){ document.body.classList.remove('focus-mode'); }
+focusToggle.addEventListener('click', enterFocus);
+exitFocus.addEventListener('click', leaveFocus);
 
-  // ================= Keyboard shortcuts =================
-  document.addEventListener('keydown', function(e){
+// ================= Keyboard shortcuts =================
+document.addEventListener('keydown', function(e){
     const tag = (e.target.tagName || '').toLowerCase();
     if(tag === 'input' || tag === 'textarea') return;
     if(e.code === 'Space'){
@@ -1248,21 +1235,32 @@
     }
   });
 
-  // ================= Live clock in footer =================
-  function updateClock(){
+// ================= Live clock in footer =================
+function updateClock(){
     const now = new Date();
     const opts = { hour: '2-digit', minute:'2-digit', second:'2-digit', hour12:false };
     clockNow.textContent = now.toLocaleTimeString('ar-EG', opts);
   }
-  setInterval(updateClock, 1000);
-  updateClock();
+setInterval(updateClock, 1000);
+updateClock();
 
-  // ================= Init =================
-  quoteLine.textContent = randomFrom(QUOTES_IDLE);
-  renderTasks();
-  renderHistory();
-  refreshAllStats();
-  render();
+// ================= Init (async: load persisted data first) =================
+async function init(){
+    quoteLine.textContent = randomFrom(QUOTES_IDLE);
+    renderTasks();
+    render();
+    try{
+      sessions = await loadSessions();
+      weeklyGoalHours = await loadGoalHours();
+      storageStatus.textContent = 'كل شيء يعمل بشكل طبيعي — بياناتك محفوظة';
+    }catch(e){
+      storageStatus.textContent = 'تعذّر تحميل البيانات المحفوظة، سيتم الاحتفاظ بالتقدم لهذه الجلسة فقط';
+    }
+    goalInput.value = weeklyGoalHours;
+    renderHistory();
+    refreshAllStats();
+  }
+init();
 })();
 </script>
 </body>
